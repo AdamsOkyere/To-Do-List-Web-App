@@ -109,7 +109,7 @@ async function loadActiveList() {
   document.querySelector("#listTitle").value = list.name;
   document.querySelector("#shareList").hidden = list.user_id !== sessionUser.id;
   document.querySelector("#deleteList").hidden = list.user_id !== sessionUser.id;
-  const { data, error } = await supabase.from("items").select("*").eq("list_id", activeListId).order("created_at");
+  const { data, error } = await supabase.from("items").select("*").eq("list_id", activeListId).order("position", { ascending: true }).order("created_at", { ascending: true });
   if (error) { showError(error.message); return; }
   activeItems = data || []; renderItems(); showError("");
 }
