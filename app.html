@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My lists — To-Do</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <strong>To-Do</strong>
+    <div class="account">
+      <span id="userEmail"></span>
+      <button id="logout" class="secondary">Log out</button>
+    </div>
+  </header>
+  <main class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-heading">
+        <h2>Lists</h2>
+        <button id="newList" aria-label="Create list">+</button>
+      </div>
+      <form id="newListForm" class="inline-form" hidden>
+        <input id="newListName" placeholder="List name" maxlength="100" aria-label="List name">
+        <button type="submit">Add</button>
+      </form>
+      <nav id="listNav" aria-label="Your lists"></nav>
+    </aside>
+    <section class="content">
+      <div id="loading" class="muted">Loading…</div>
+      <div id="emptyApp" class="empty" hidden>Create a list to get started.</div>
+      <section id="listView" hidden>
+        <div class="list-title-row">
+          <input id="listTitle" maxlength="100" aria-label="List name">
+          <button id="deleteList" class="danger">Delete list</button>
+        </div>
+        <p id="openCount" class="muted"></p>
+        <form id="itemForm" class="item-form">
+          <input id="itemText" placeholder="Add a task" maxlength="500" aria-label="Task text">
+          <button type="submit">Add</button>
+        </form>
+        <div id="items" aria-live="polite"></div>
+        <div id="appError" class="error" role="alert"></div>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-Do — Sign in</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <h1>To-Do</h1>
+    <p class="subtitle">Sign in or create your account.</p>
+    <div id="authError" class="error" role="alert"></div>
+    <form id="authForm" novalidate>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6">
+      <div class="auth-actions">
+        <button id="signIn" type="submit">Sign in</button>
+        <button id="signUp" class="secondary" type="button">Create account</button>
+      </div>
+    </form>
+  </main>
+  <script type="module" src="/auth.js"></script>
+</body>
+</html>

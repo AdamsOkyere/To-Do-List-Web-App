@@ -1,0 +1,8 @@
+{
+  "name": "todo-list-web-app",
+  "private": true,
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "node scripts/verify-files.js"
+  }
+}
