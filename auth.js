@@ -21,6 +21,30 @@ async function start() {
 
   const form = document.querySelector("#authForm");
   const error = document.querySelector("#authError");
+  const resetForm = document.querySelector("#resetForm");
+  supabase.auth.onAuthStateChange(async (event) => {
+    if (event === "PASSWORD_RECOVERY") {
+      form.hidden = true;
+      document.querySelector("#forgotPassword").hidden = true;
+      resetForm.hidden = false;
+    }
+  });
+  resetForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const password = document.querySelector("#newPassword").value;
+    if (password.length < 6) { error.textContent = "Password must be at least 6 characters."; return; }
+    const { error: updateError } = await supabase.auth.updateUser({ password });
+    if (updateError) { error.textContent = updateError.message; return; }
+    location.replace("/app");
+  });
+  document.querySelector("#forgotPassword").addEventListener("click", async () => {
+    const email = form.email.value.trim();
+    if (!email) { error.textContent = "Enter your email first."; return; }
+    const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/`
+    });
+    error.textContent = resetError ? resetError.message : "Password reset email sent.";
+  });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     await signIn();

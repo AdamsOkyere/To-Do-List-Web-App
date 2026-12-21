@@ -21,6 +21,12 @@
         <button id="signUp" class="secondary" type="button">Create account</button>
       </div>
     </form>
+    <button id="forgotPassword" class="link-button" type="button">Forgot password?</button>
+    <form id="resetForm" hidden>
+      <label for="newPassword">New password</label>
+      <input id="newPassword" type="password" minlength="6" autocomplete="new-password">
+      <button type="submit">Update password</button>
+    </form>
   </main>
   <script type="module" src="/auth.js"></script>
 </body>

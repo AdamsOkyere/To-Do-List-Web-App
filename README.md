@@ -2,6 +2,8 @@
 
 A responsive, account-based to-do application built with HTML, CSS, and JavaScript. Supabase provides authentication, PostgreSQL storage, and Row Level Security; Vercel hosts the application.
 
+Features include due dates and overdue highlighting, drag-and-drop/keyboard reordering, All/Open/Done filters, clearing completed tasks, email password reset, list sharing, dark mode, and accessible controls.
+
 Repository: https://github.com/AdamsOkyere/To-Do-List-Web-App
 
 ## Live deployment
@@ -24,7 +26,7 @@ For hosted Vercel deployment, set `SUPABASE_URL` and `SUPABASE_ANON_KEY` in Proj
 
 ## Supabase setup
 
-Execute [supabase/schema.sql](/supabase/schema.sql) in the SQL editor. Confirm RLS is enabled for `lists` and `items`. Authentication redirects may be left to the default; this app handles sessions in-browser.
+Execute [supabase/schema.sql](/supabase/schema.sql) in the SQL editor. Confirm RLS is enabled for `lists`, `items`, `list_members`, and `profiles`. In Supabase Authentication URL Configuration, add your local and deployed origins to allowed redirect URLs for password reset. Authentication redirects may be left to the default; this app handles sessions in-browser.
 
 ## Test account
 

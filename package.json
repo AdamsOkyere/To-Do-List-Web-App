@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "vercel dev",
-    "build": "node scripts/verify-files.js"
+    "build": "node scripts/verify-files.js",
+    "test": "node scripts/verify-files.js"
   }
 }

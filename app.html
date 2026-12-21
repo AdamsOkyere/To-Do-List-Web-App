@@ -11,6 +11,7 @@
     <strong>To-Do</strong>
     <div class="account">
       <span id="userEmail"></span>
+      <button id="themeToggle" class="secondary" type="button" aria-label="Toggle dark mode">Dark mode</button>
       <button id="logout" class="secondary">Log out</button>
     </div>
   </header>
@@ -32,11 +33,27 @@
       <section id="listView" hidden>
         <div class="list-title-row">
           <input id="listTitle" maxlength="100" aria-label="List name">
-          <button id="deleteList" class="danger">Delete list</button>
+          <div class="list-actions">
+            <button id="shareList" class="secondary" type="button">Share</button>
+            <button id="deleteList" class="danger">Delete list</button>
+          </div>
         </div>
         <p id="openCount" class="muted"></p>
+        <form id="shareForm" class="inline-form" hidden>
+          <input id="shareEmail" type="email" placeholder="Collaborator email" aria-label="Collaborator email">
+          <button type="submit">Share</button>
+        </form>
+        <div class="toolbar" aria-label="Task filters">
+          <div id="filters" role="group" aria-label="Filter tasks">
+            <button type="button" data-filter="all" class="secondary active">All</button>
+            <button type="button" data-filter="open" class="secondary">Open</button>
+            <button type="button" data-filter="done" class="secondary">Done</button>
+          </div>
+          <button id="clearCompleted" class="danger" type="button">Clear completed</button>
+        </div>
         <form id="itemForm" class="item-form">
           <input id="itemText" placeholder="Add a task" maxlength="500" aria-label="Task text">
+          <input id="itemDue" type="datetime-local" aria-label="Due date">
           <button type="submit">Add</button>
         </form>
         <div id="items" aria-live="polite"></div>
