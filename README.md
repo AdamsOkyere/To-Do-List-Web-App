@@ -2,6 +2,8 @@
 
 A responsive, account-based to-do application built with HTML, CSS, and JavaScript. Supabase provides authentication, PostgreSQL storage, and Row Level Security; Vercel hosts the application.
 
+Repository: https://github.com/AdamsOkyere/To-Do-List-Web-App
+
 ## Live deployment
 
 https://to-do-list-web-app-sandy.vercel.app
@@ -35,6 +37,6 @@ The account is seeded with a public judge-facing "Judge Demo" list containing on
 
 ## Known issues
 
-- Cross-account RLS should be verified with an additional account before final production sign-off.
+- Full two-account RLS verification is pending: the project signup email rate limit prevented creating an additional account during QA. Authenticated direct API testing did confirm a forged `user_id` insert is rejected by RLS (403).
 - Public signup from the live project was rate-limited by Supabase email sending during verification.
 - Email confirmation, if enabled in Supabase, may require confirmation before sign-in.
