@@ -48,7 +48,13 @@ async function start() {
     const password = form.password.value;
     if (!email || !password) { error.textContent = "Email and password are required."; return; }
     if (password.length < 6) { error.textContent = "Password must be at least 6 characters."; return; }
-    const { data, error: signUpError } = await supabase.auth.signUp({ email, password });
+    const { data, error: signUpError } = await supabase.auth.signUp({
+  email,
+  password,
+  options: {
+    emailRedirectTo: `${window.location.origin}/`
+  }
+});
     if (signUpError) {
       error.textContent = signUpError.message.toLowerCase().includes("already registered")
         ? "An account with this email already exists."
