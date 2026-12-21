@@ -39,6 +39,7 @@ The account is seeded with a public judge-facing "Judge Demo" list containing on
 
 ## Known issues
 
+- The expanded `supabase/schema.sql` must be executed in the project's SQL editor before due dates, reordering, sharing, and profile features are fully available. Until applied, the live app retains core CRUD compatibility but reports schema requirements for those stretch features.
 - Full two-account RLS verification is pending: the project signup email rate limit prevented creating an additional account during QA. Authenticated direct API testing did confirm a forged `user_id` insert is rejected by RLS (403).
 - Public signup from the live project was rate-limited by Supabase email sending during verification.
 - Email confirmation, if enabled in Supabase, may require confirmation before sign-in.
