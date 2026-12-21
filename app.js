@@ -109,7 +109,7 @@ async function loadActiveList() {
   document.querySelector("#listTitle").value = list.name;
   document.querySelector("#shareList").hidden = list.user_id !== sessionUser.id;
   document.querySelector("#deleteList").hidden = list.user_id !== sessionUser.id;
-  const { data, error } = await supabase.from("items").select("*").eq("list_id", activeListId).order("position").order("created_at");
+  const { data, error } = await supabase.from("items").select("*").eq("list_id", activeListId).order("created_at");
   if (error) { showError(error.message); return; }
   activeItems = data || []; renderItems(); showError("");
 }
@@ -154,7 +154,10 @@ async function addItem(event) {
   if (!text) { showError("Task text is required."); return; }
   const dueValue = document.querySelector("#itemDue").value;
   const position = activeItems.length;
-  const { error } = await supabase.from("items").insert({ list_id: activeListId, text, due_at: dueValue ? new Date(dueValue).toISOString() : null, position });
+  let { error } = await supabase.from("items").insert({ list_id: activeListId, text, due_at: dueValue ? new Date(dueValue).toISOString() : null, position });
+  if (error && /due_at|position|column/i.test(error.message)) {
+    ({ error } = await supabase.from("items").insert({ list_id: activeListId, text }));
+  }
   if (error) showError(error.message);
   else { textInput.value = ""; document.querySelector("#itemDue").value = ""; await loadActiveList(); }
 }
@@ -170,7 +173,8 @@ async function toggleItem(id, done) {
 }
 async function updateDue(id, value) {
   const { error } = await supabase.from("items").update({ due_at: value ? new Date(value).toISOString() : null }).eq("id", id);
-  if (error) showError(error.message); else await loadActiveList();
+  if (error) showError(error.message.includes("column") ? "Due dates require the expanded Supabase schema to be applied." : error.message);
+  else await loadActiveList();
 }
 async function deleteItem(id) {
   const { error } = await supabase.from("items").delete().eq("id", id);
@@ -200,7 +204,7 @@ async function reorderItem(sourceId, targetId) {
 async function persistOrder(ids) {
   for (let position = 0; position < ids.length; position++) {
     const { error } = await supabase.from("items").update({ position }).eq("id", ids[position]);
-    if (error) { showError(error.message); return; }
+    if (error) { showError(error.message.includes("column") ? "Reordering requires the expanded Supabase schema to be applied." : error.message); return; }
   }
   await loadActiveList();
 }
