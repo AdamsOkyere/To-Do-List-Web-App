@@ -26,12 +26,15 @@ Execute [supabase/schema.sql](/supabase/schema.sql) in the SQL editor. Confirm R
 
 ## Test account
 
-A usable public test-account email/password was not available during final verification. Supabase project owner credentials and a test-account password are required to create or verify a judge account and seed its lists/items. Do not put a Supabase service-role key in this repository or in Vercel environment variables.
+Judges can use:
 
-One account email supplied for review was `ibrahimoppong72@gmail.com`, but no password was provided or confirmed, so it cannot be documented as a working test account.
+- Email: `oppongamanor@gmail.com`
+- Password: `Adam4242.`
+
+The account is seeded with a public judge-facing "Judge Demo" list containing one open task and one completed task. This is a test account, not a production account; do not use it for sensitive data.
 
 ## Known issues
 
-- Live test-account sign-in, cross-account RLS, cross-device persistence, and seeded-data verification remain pending because no working test-account password was provided.
+- Cross-account RLS should be verified with an additional account before final production sign-off.
 - Public signup from the live project was rate-limited by Supabase email sending during verification.
 - Email confirmation, if enabled in Supabase, may require confirmation before sign-in.
