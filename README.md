@@ -2,6 +2,10 @@
 
 A responsive, account-based to-do application built with HTML, CSS, and JavaScript. Supabase provides authentication, PostgreSQL storage, and Row Level Security; Vercel hosts the application.
 
+## Live deployment
+
+https://to-do-list-web-app-sandy.vercel.app
+
 ## Local setup
 
 1. Create a Supabase project.
@@ -22,9 +26,12 @@ Execute [supabase/schema.sql](/supabase/schema.sql) in the SQL editor. Confirm R
 
 ## Test account
 
-A test account cannot be created in source because Supabase project credentials and account creation are external. After deploying your project, create one in Supabase or use the sign-up page, then run `supabase/test-account.sql` after replacing `<test-user-id>` and optionally `<test password>` (passwords must be created through Supabase Auth, not SQL). The live deployment deliverable requires project owner credentials.
+A usable public test-account email/password was not available during final verification. Supabase project owner credentials and a test-account password are required to create or verify a judge account and seed its lists/items. Do not put a Supabase service-role key in this repository or in Vercel environment variables.
+
+One account email supplied for review was `ibrahimoppong72@gmail.com`, but no password was provided or confirmed, so it cannot be documented as a working test account.
 
 ## Known issues
 
-- Live deployment and a test account require access to an actual Supabase project and Vercel account.
+- Live test-account sign-in, cross-account RLS, cross-device persistence, and seeded-data verification remain pending because no working test-account password was provided.
+- Public signup from the live project was rate-limited by Supabase email sending during verification.
 - Email confirmation, if enabled in Supabase, may require confirmation before sign-in.
