@@ -126,6 +126,7 @@ function renderItems() {
     row.addEventListener("dragover", event => event.preventDefault());
     row.addEventListener("drop", event => { event.preventEvent?.(); event.preventDefault(); reorderItem(event.dataTransfer.getData("text/plain"), item.id); });
     const checkbox = document.createElement("input"); checkbox.type = "checkbox"; checkbox.checked = item.done;
+    checkbox.className = "item-checkbox";
     checkbox.setAttribute("aria-label", `Mark ${item.text} ${item.done ? "open" : "done"}`);
     checkbox.addEventListener("change", () => toggleItem(item.id, checkbox.checked));
     const text = document.createElement("input"); text.className = "item-text"; text.value = item.text;
