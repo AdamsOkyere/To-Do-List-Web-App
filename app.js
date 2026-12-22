@@ -55,7 +55,9 @@ function bind() {
 }
 
 async function loadLists(preferredId) {
+  document.querySelector("#loading").hidden = false;
   const { data, error } = await supabase.from("lists").select("*").order("created_at");
+  document.querySelector("#loading").hidden = true;
   if (error) { showError(error.message); return; }
   lists = data || [];
   if (preferredId && lists.some(l => l.id === preferredId)) activeListId = preferredId;
